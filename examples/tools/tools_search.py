@@ -11,6 +11,7 @@ This module provides comprehensive examples for:
 - SerpAPIToolkit: Multi-engine search (Google, Bing, Baidu, Yahoo, DuckDuckGo)
 - SerperAPIToolkit: Google search via SerperAPI
 - ExaSearchToolkit: Search using Exa AI (requires EXA_API_KEY)
+- TinyFishSearchToolkit: Search using TinyFish (requires TINYFISH_API_KEY)
 - RequestToolkit: Perform HTTP operations (GET, POST, PUT, DELETE)
 - ArxivToolkit: Search for research papers
 - RSSToolkit: Fetch and validate RSS feeds
@@ -42,6 +43,7 @@ from evoagentx.tools import (
     ResearchToolkit,
 )
 from evoagentx.tools.search_exa import ExaSearchToolkit
+from evoagentx.tools.search_tinyfish import TinyFishSearchToolkit
 from evoagentx.tools.research_tools import (
     ArxivPaperSearchTool,
     PaperSearchTool,
@@ -314,6 +316,42 @@ def run_rss_tool_example():
     except Exception as e:
         print(f"Error: {str(e)}")
         print("Note: RSS feed availability may vary. Some feeds may be temporarily unavailable.")
+
+
+def run_tinyfish_search_example():
+    """Example using TinyFishSearchToolkit (requires TINYFISH_API_KEY)."""
+    print("\n===== TINYFISH SEARCH TOOL EXAMPLE =====\n")
+
+    if not os.getenv("TINYFISH_API_KEY"):
+        print("❌ TINYFISH_API_KEY not found in environment variables")
+        print("To test TinyFish search, set your API key:")
+        print("export TINYFISH_API_KEY='your-tinyfish-api-key-here'")
+        print("Get your key from: https://agent.tinyfish.ai/api-keys")
+        return
+
+    try:
+        toolkit = TinyFishSearchToolkit(num_search_pages=3, max_content_words=120)
+        tinyfish_search = toolkit.get_tool("tinyfish_search")
+        print("✓ TinyFishSearchToolkit initialized")
+
+        query = "artificial intelligence agent architecture"
+        print(f"Searching for '{query}' and reading the result pages...")
+
+        result = tinyfish_search(query=query, num_search_pages=3, content_mode="page", max_content_words=120)
+
+        if result.get("error"):
+            print(f"❌ Error: {result['error']}")
+        else:
+            results = result.get("results", [])
+            print(f"✓ Returned {len(results)} results")
+            for i, item in enumerate(results, start=1):
+                print(f"\nResult {i}: {item.get('title', 'No Title')}")
+                print(f"  URL: {item.get('url', '')}")
+                content = item.get("content")
+                if content:
+                    print(f"  Content: {content[:300]}")
+    except Exception as e:
+        print(f"Error running TinyFish search example: {str(e)}")
 
 
 def run_exa_search_example():
@@ -733,6 +771,9 @@ def main():
 
     # # Run Exa search example (requires EXA_API_KEY)
     # run_exa_search_example()
+
+    # # Run TinyFish search example (requires TINYFISH_API_KEY)
+    # run_tinyfish_search_example()
 
     # # Run Request tool example
     # run_request_tool_example()
