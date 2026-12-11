@@ -48,6 +48,7 @@ def test_search_tinyfish_tool_returns_snippets_and_sends_filters(search_tool):
     args, kwargs = get.call_args
     assert args[0] == "https://api.search.tinyfish.ai/"
     assert kwargs["headers"]["X-API-Key"] == "tf-test-key"
+    assert kwargs["headers"]["X-TF-Client-Name"] == "evoagentx"
     assert kwargs["params"] == {"query": "agent frameworks", "include_domains": "github.com,pypi.org", "location": "US", "language": "en"}
 
 

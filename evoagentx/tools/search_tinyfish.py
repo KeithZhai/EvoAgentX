@@ -67,7 +67,7 @@ class SearchTinyFish(SearchBase):
             logger.warning("TinyFish API key not found. Set TINYFISH_API_KEY environment variable or pass api_key parameter.")
 
     def _headers(self) -> Dict[str, str]:
-        return {"X-API-Key": self.api_key, "Accept": "application/json"}
+        return {"X-API-Key": self.api_key, "Accept": "application/json", "X-TF-Client-Name": "evoagentx"}
 
     @staticmethod
     def _status_error(status_code: int, what: str) -> str:
